@@ -1,7 +1,11 @@
-import os, sqlite3, time
+import os
+import sqlite3
+import time
 from contextlib import contextmanager
-import bcrypt, jwt
-from fastapi import FastAPI, Depends, HTTPException, Header
+
+import bcrypt
+import jwt
+from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
 
@@ -17,6 +21,44 @@ def database(path, write=False):
             yield db
     finally:
         db.close()
+
+
+from datetime import date, datetime, timezone
+from decimal import Decimal
+
+from pydantic import AwareDatetime, ConfigDict
+
+
+class Event(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    code: str = Field(min_length=1, max_length=32)
+    name: str = Field(min_length=1, max_length=120)
+    venue: str = Field(min_length=1, max_length=180)
+    category: str = Field(min_length=1, max_length=48)
+    starts_at: AwareDatetime
+    price: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
+    seats: int = Field(strict=True, ge=0, le=1000000)
+
+
+class Seats(BaseModel):
+    seats: int = Field(strict=True, gt=0, le=1000000)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def event_by_id(db, eid):
+    row = db.execute("SELECT * FROM events WHERE id=? AND deleted=0", (eid,)).fetchone()
+    if not row:
+        raise HTTPException(404, "Event not found")
+    return dict(row)
+
+
+def public_event(row):
+    return {k: v for k, v in dict(row).items() if k not in ("deleted", "cents")} | {
+        "price": row["cents"] / 100
+    }
 
 
 class Credentials(BaseModel):
@@ -94,12 +136,91 @@ def create_app(path=None, secret=None):
         if not account["admin"]:
             raise HTTPException(403, "Administrator access required")
 
-    @app.get("/api/events")
-    def events(account=Depends(user)):
-        return []
+    with database(path) as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS events(
+        id INTEGER PRIMARY KEY,code TEXT UNIQUE COLLATE NOCASE,name TEXT,venue TEXT,
+        category TEXT,starts_at TEXT,cents INTEGER,seats INTEGER CHECK(seats>=0),deleted INTEGER DEFAULT 0)""")
 
-    @app.post("/api/events", dependencies=[Depends(admin)])
-    def create():
-        raise HTTPException(501)
+    @app.get("/api/events", dependencies=[Depends(user)])
+    @app.get("/api/events/search", dependencies=[Depends(user)])
+    def events(
+        name: str = "",
+        venue: str = "",
+        category: str = "",
+        date_from: date | None = None,
+        date_to: date | None = None,
+        min_price: Decimal | None = None,
+        max_price: Decimal | None = None,
+    ):
+        sql = "SELECT * FROM events WHERE deleted=0 AND starts_at>?"
+        params = [now()]
+        for col, value in [("name", name), ("venue", venue), ("category", category)]:
+            if value:
+                sql += f" AND instr(lower({col}),lower(?))>0"
+                params.append(value)
+        for condition, value in [
+            ("substr(starts_at,1,10)>=?", date_from),
+            ("substr(starts_at,1,10)<=?", date_to),
+            ("cents/100.0>=?", min_price),
+            ("cents/100.0<=?", max_price),
+        ]:
+            if value is not None:
+                sql += " AND " + condition
+                params.append(
+                    float(value) if isinstance(value, Decimal) else value.isoformat()
+                )
+        with database(path) as db:
+            return [
+                public_event(row)
+                for row in db.execute(sql + " ORDER BY starts_at,id", params)
+            ]
+
+    def save(data, eid=None):
+        values = (
+            data.code.upper(),
+            data.name,
+            data.venue,
+            data.category,
+            data.starts_at.astimezone(timezone.utc).isoformat(),
+            int(data.price * 100),
+            data.seats,
+        )
+        with database(path, True) as db:
+            try:
+                if eid is None:
+                    eid = db.execute(
+                        "INSERT INTO events(code,name,venue,category,starts_at,cents,seats) VALUES (?,?,?,?,?,?,?)",
+                        values,
+                    ).lastrowid
+                else:
+                    event_by_id(db, eid)
+                    db.execute(
+                        "UPDATE events SET code=?,name=?,venue=?,category=?,starts_at=?,cents=?,seats=? WHERE id=?",
+                        (*values, eid),
+                    )
+            except sqlite3.IntegrityError:
+                raise HTTPException(409, "Event code already exists")
+            return public_event(event_by_id(db, eid))
+
+    @app.post("/api/events", dependencies=[Depends(admin)], status_code=201)
+    def create(data: Event):
+        return save(data)
+
+    @app.put("/api/events/{eid}", dependencies=[Depends(admin)])
+    def update(eid: int, data: Event):
+        return save(data, eid)
+
+    @app.delete("/api/events/{eid}", dependencies=[Depends(admin)])
+    def delete(eid: int):
+        with database(path, True) as db:
+            event_by_id(db, eid)
+            db.execute("UPDATE events SET deleted=1 WHERE id=?", (eid,))
+            return {"deleted": True}
+
+    @app.post("/api/events/{eid}/add-seats", dependencies=[Depends(admin)])
+    def add(eid: int, data: Seats):
+        with database(path, True) as db:
+            db.execute("UPDATE events SET seats=seats+? WHERE id=?", (data.seats, eid))
+            return public_event(event_by_id(db, eid))
 
     return app
