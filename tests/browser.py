@@ -12,14 +12,32 @@ with sync_playwright() as p:
     def click(name):
         page.get_by_role("button", name=name, exact=True).first.click(timeout=4500)
 
+    def snap(name):
+        if os.getenv("SCREENSHOTS"):
+            page.evaluate("document.fonts.ready")
+            page.screenshot(path=f"docs/{name}.jpg", quality=85, full_page=True)
+
+    page.get_by_role("button", name="Explore events").wait_for(timeout=12000)
+    page.wait_for_function(
+        "document.querySelector('video').currentTime > 0.1", timeout=6000
+    )
+    snap("hero")
+    page.set_viewport_size({"width": 390, "height": 844})
+    snap("mobile")
+    page.set_viewport_size({"width": 1440, "height": 900})
     click("Explore events")
     click("Create account")
     email, password = f"{uuid4()}@example.org", str(uuid4())
     page.get_by_label("Email").fill(email)
     page.get_by_label("Password").fill(password)
     page.locator("dialog button[type=submit]").click()
+    page.get_by_text("Sunset Sessions").first.wait_for()
+    snap("catalog")
     click("Book")
+    snap("checkout")
     click("Confirm booking")
+    page.get_by_role("button", name="Cancel booking").first.wait_for()
+    snap("bookings")
     click("Cancel booking")
     click("Yes, cancel")
     expect(page.get_by_text("Cancelled", exact=True).first).to_be_visible()
@@ -54,7 +72,9 @@ with sync_playwright() as p:
         ]:
             page.locator("dialog").get_by_label(label).fill(value)
         click("Save event")
+        expect(page.get_by_text("Test show", exact=True)).to_be_visible()
         page.get_by_label("Event", exact=True).fill("Test show")
+        expect(page.locator("input[name=name]")).to_have_value("Test show")
         click("Search")
         expect(page.locator("article")).to_have_count(1)
         click("Add seats")
