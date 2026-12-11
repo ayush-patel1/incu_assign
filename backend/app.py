@@ -121,7 +121,7 @@ def create_app(path=None, secret=None):
                 for row in db.execute(sql + " ORDER BY starts_at,id", params)
             ]
 
-    def save(data, eid=None):
+    def save(data, eid=None, expected=None):
         values = (
             data.code.upper(),
             data.name,
@@ -139,7 +139,11 @@ def create_app(path=None, secret=None):
                         values,
                     ).lastrowid
                 else:
-                    event_by_id(db, eid)
+                    current = event_by_id(db, eid)
+                    if expected is not None and expected != f'"{current["seats"]}"':
+                        raise HTTPException(
+                            409, "Seat count changed. Reopen Manage before editing."
+                        )
                     db.execute(
                         "UPDATE events SET code=?,name=?,venue=?,category=?,starts_at=?,cents=?,seats=? WHERE id=?",
                         (*values, eid),
@@ -153,8 +157,8 @@ def create_app(path=None, secret=None):
         return save(data)
 
     @app.put("/api/events/{eid}", dependencies=[Depends(admin)])
-    def update(eid: int, data: Event):
-        return save(data, eid)
+    def update(eid: int, data: Event, if_match: str | None = Header(None)):
+        return save(data, eid, if_match)
 
     @app.delete("/api/events/{eid}", dependencies=[Depends(admin)])
     def delete(eid: int):

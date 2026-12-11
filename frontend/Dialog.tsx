@@ -108,12 +108,17 @@ export function Dialog({
           await api(url + "/add-seats", "POST", { seats: Number(data.seats) });
           break;
         default:
-          await api(event ? url : "events", event ? "PUT" : "POST", {
-            ...data,
-            starts_at: new Date(String(data.starts_at)).toISOString(),
-            price: Number(data.price),
-            seats: Number(data.seats),
-          });
+          await api(
+            event ? url : "events",
+            event ? "PUT" : "POST",
+            {
+              ...data,
+              starts_at: new Date(String(data.starts_at)).toISOString(),
+              price: Number(data.price),
+              seats: Number(data.seats),
+            },
+            event ? { "If-Match": JSON.stringify(String(event.seats)) } : {},
+          );
       }
       done();
     } catch (e) {

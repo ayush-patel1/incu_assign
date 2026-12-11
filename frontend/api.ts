@@ -22,10 +22,12 @@ export async function api<T>(
   path: string,
   method = "GET",
   payload?: object,
+  headers: Record<string, string> = {},
 ): Promise<T> {
   const response = await fetch("/api/" + path, {
     method,
     headers: {
+      ...headers,
       "Content-Type": "application/json",
       Authorization: "Bearer " + (session()?.token || ""),
     },
