@@ -26,7 +26,7 @@ def test_auth(client):
     assert client.post("/api/auth/login", json=credentials).status_code == 401
 
 
-from app import database
+from storage import database
 
 event = dict(
     code="EV1",

@@ -1,73 +1,15 @@
 import os
 import sqlite3
 import time
-from contextlib import contextmanager
+from datetime import date, timezone
+from decimal import Decimal
 
 import bcrypt
 import jwt
 from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel, Field
 
-
-@contextmanager
-def database(path, write=False):
-    db = sqlite3.connect(path, timeout=10)
-    db.row_factory = sqlite3.Row
-    try:
-        db.execute("PRAGMA foreign_keys=ON")
-        with db:
-            if write:
-                db.execute("BEGIN IMMEDIATE")
-            yield db
-    finally:
-        db.close()
-
-
-from datetime import date, datetime, timezone
-from decimal import Decimal
-
-from pydantic import AwareDatetime, ConfigDict
-
-
-class Event(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-    code: str = Field(min_length=1, max_length=32)
-    name: str = Field(min_length=1, max_length=120)
-    venue: str = Field(min_length=1, max_length=180)
-    category: str = Field(min_length=1, max_length=48)
-    starts_at: AwareDatetime
-    price: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
-    seats: int = Field(strict=True, ge=0, le=1000000)
-
-
-class Tickets(BaseModel):
-    tickets: int = Field(strict=True, gt=0, le=1000000)
-
-
-class Seats(BaseModel):
-    seats: int = Field(strict=True, gt=0, le=1000000)
-
-
-def now():
-    return datetime.now(timezone.utc).isoformat()
-
-
-def event_by_id(db, eid):
-    row = db.execute("SELECT * FROM events WHERE id=? AND deleted=0", (eid,)).fetchone()
-    if not row:
-        raise HTTPException(404, "Event not found")
-    return dict(row)
-
-
-def public_event(row):
-    return {k: v for k, v in dict(row).items() if k not in ("deleted", "cents")} | {
-        "price": row["cents"] / 100
-    }
-
-
-class Credentials(BaseModel):
-    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
-    password: str = Field(min_length=8, max_length=72)
+from models import Credentials, Event, Seats, Tickets
+from storage import database, event_by_id, now, public_event
 
 
 def create_app(path=None, secret=None):
