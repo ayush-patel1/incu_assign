@@ -188,3 +188,22 @@ def test_stale_admin_form(client, staff):
     )
     assert response.status_code == 409
     assert client.get("/api/events").json()[0]["seats"] == 2
+
+
+def test_reject_short_secret(tmp_path):
+    with pytest.raises(ValueError, match="32 characters"):
+        create_app(str(tmp_path / "short.db"), "short")
+
+
+def test_utf8_password_byte_limit(client):
+    credentials = {"email": "a@example.org", "password": "é" * 37}
+    assert client.post("/api/auth/register", json=credentials).status_code == 422
+
+
+def test_reject_non_bearer_credentials(client):
+    assert (
+        client.get(
+            "/api/events", headers={"Authorization": "Basic invalid"}
+        ).status_code
+        == 401
+    )
