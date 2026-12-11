@@ -1,3 +1,4 @@
+from contextvars import ContextVar
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -5,9 +6,12 @@ from datetime import datetime, timezone
 from fastapi import HTTPException
 
 
+request_db = ContextVar("request_db", default=None)
+
+
 @contextmanager
 def database(path, write=False):
-    db = sqlite3.connect(path, timeout=10)
+    db = sqlite3.connect(request_db.get() or path, timeout=10)
     db.row_factory = sqlite3.Row
     try:
         db.execute("PRAGMA foreign_keys=ON")
