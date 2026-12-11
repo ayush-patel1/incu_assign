@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+body {
+  font-family: Inter, sans-serif;
+  color: #202a36;
+  background: #faf9f7;
+}
+button {
+  cursor: pointer;
+  transition-property: color, background-color, border-color;
+  transition-duration: 0.2s;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pill {
+  @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium px-5 py-3;
+}
+.dark {
+  @apply bg-[#202a36] hover:bg-[#101820] text-white;
+}
+.hero {
+  background: #f9efe1;
+  height: 100svh;
+  min-height: 570px;
+}
+.wash {
+  background: linear-gradient(
+    #fbf7f1 0%,
+    #faf4ecfa 24%,
+    #ffecdce8 42%,
+    #ffddbb80 60%,
+    #ffad6b14 76%,
+    #100904a1 100%
+  );
+}
+.intro {
+  margin-top: -29svh;
+}
+h1 {
+  font-size: clamp(2.7rem, 14vw, 6rem);
+}
+@media (max-width: 767px) {
+  .intro {
+    margin-top: -22svh;
+  }
+  .pill {
+    padding: 0.72rem 1rem;
+  }
+}
+@media (max-height: 730px) {
+  .intro {
+    margin-top: -13vh;
+  }
+  h1 {
+    font-size: min(13vw, 4.2rem);
+  }
+}
+label {
+  @apply flex flex-col gap-1 text-sm font-medium;
+}
+input,
+select {
+  @apply min-w-0 w-full bg-white border border-gray-300 px-3 rounded-xl h-11 text-base font-normal;
+}
+dialog {
+  @apply m-auto rounded-3xl p-7 shadow-xl w-[min(94%,460px)] text-[#202a36] max-h-[90svh];
+}
+dialog::backdrop {
+  background: #10182080;
+  backdrop-filter: blur(5px);
+}
+form {
+  @apply grid gap-4;
+}
+h2 {
+  @apply text-3xl font-semibold tracking-tight;
+}
