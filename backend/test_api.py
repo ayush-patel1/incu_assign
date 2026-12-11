@@ -1,6 +1,7 @@
-from fastapi.testclient import TestClient
-from app import create_app
 import pytest
+from fastapi.testclient import TestClient
+
+from app import create_app
 
 
 @pytest.fixture
@@ -80,3 +81,48 @@ def test_catalog(client, staff):
     assert client.post(url + "/1/add-seats", json={"seats": 2}).json()["seats"] == 5
     assert client.delete(url + "/2").is_success
     assert len(client.get(url).json()) == 1
+
+
+from concurrent.futures import ThreadPoolExecutor
+
+book_url = "/api/events/1/book"
+cancel_url = "/api/bookings/1/cancel"
+
+
+def test_booking(client, staff):
+    client.post("/api/events", json=event)
+    member = login(client)
+    for n in [0, -1, 1.5, True, "2", 4]:
+        assert client.post(
+            book_url, json={"tickets": n}, headers=member
+        ).status_code in (409, 422)
+        assert client.get("/api/events").json()[0]["seats"] == 3
+    booking = client.post(book_url, json={"tickets": 2}, headers=member).json()
+    assert booking["total"] == 399 and booking["status"] == "confirmed"
+    assert client.get("/api/events").json()[0]["seats"] == 1
+    assert client.get("/api/bookings/me").json() == []
+    assert client.post(cancel_url).status_code == 403
+    client.put("/api/events/1", json={**event, "price": 500, "seats": 1})
+    assert client.get("/api/bookings/me", headers=member).json()[0]["total"] == 399
+    assert client.post(cancel_url, headers=member).json()["status"] == "cancelled"
+    assert client.post(cancel_url, headers=member).status_code == 409
+    assert client.get("/api/events").json()[0]["seats"] == 3
+
+
+def test_past(client, staff):
+    client.post("/api/events", json=event)
+    assert client.post(book_url, json={"tickets": 1}).is_success
+    client.put("/api/events/1", json={**event, "starts_at": "2001-01-01T00:00:00Z"})
+    assert client.get("/api/events").json() == []
+    assert client.post(book_url, json={"tickets": 1}).status_code == 409
+    assert client.post(cancel_url).status_code == 409
+
+
+def test_race(client, staff):
+    client.post("/api/events", json=event)
+    with ThreadPoolExecutor(6) as pool:
+        responses = list(
+            pool.map(lambda _: client.post(book_url, json={"tickets": 1}), range(6))
+        )
+    assert sum(r.is_success for r in responses) == 3
+    assert client.get("/api/events").json()[0]["seats"] == 0
