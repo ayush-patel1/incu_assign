@@ -1,7 +1,10 @@
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 from fastapi.testclient import TestClient
 
 from app import create_app
+from storage import database
 
 
 @pytest.fixture
@@ -25,8 +28,6 @@ def test_auth(client):
     assert client.post("/api/auth/register", json=credentials).status_code == 409
     assert client.post("/api/auth/login", json=credentials).status_code == 401
 
-
-from storage import database
 
 event = dict(
     code="EV1",
@@ -83,8 +84,6 @@ def test_catalog(client, staff):
     assert len(client.get(url).json()) == 1
 
 
-from concurrent.futures import ThreadPoolExecutor
-
 book_url = "/api/events/1/book"
 cancel_url = "/api/bookings/1/cancel"
 
@@ -126,3 +125,66 @@ def test_race(client, staff):
         )
     assert sum(r.is_success for r in responses) == 3
     assert client.get("/api/events").json()[0]["seats"] == 0
+
+
+def test_persistence(client, staff, tmp_path):
+    client.post("/api/events", json={**event, "price": 0.1})
+    client.post(book_url, json={"tickets": 3})
+    other = TestClient(create_app(str(tmp_path / "test.db"), "test-key" * 6))
+    assert other.get("/api/bookings/me", headers=staff).json()[0]["total"] == 0.3
+    assert other.get("/api/events", headers=staff).json()[0]["seats"] == 0
+
+
+def test_admin_permissions(client, staff):
+    client.post("/api/events", json=event)
+    member = login(client)
+    for method, url, payload in [
+        ("PUT", "/api/events/1", event),
+        ("DELETE", "/api/events/1", None),
+        ("POST", "/api/events/1/add-seats", {"seats": 10}),
+    ]:
+        assert (
+            client.request(method, url, headers=member, json=payload).status_code == 403
+        )
+    assert client.get("/api/events").json()[0]["seats"] == 3
+
+
+def test_invalid_inputs(client, staff):
+    for changes in [
+        {"code": "  "},
+        {"seats": -1},
+        {"price": 1.234},
+        {"starts_at": "2030-03-05T12:00"},
+    ]:
+        assert client.post("/api/events", json={**event, **changes}).status_code == 422
+    assert (
+        client.post("/api/events/999/add-seats", json={"seats": 1}).status_code == 404
+    )
+    assert client.post("/api/bookings/999/cancel").status_code == 404
+    assert (
+        client.get(
+            "/api/events", headers={"Authorization": "Bearer invalid"}
+        ).status_code
+        == 401
+    )
+
+
+def test_concurrent_cancel(client, staff):
+    client.post("/api/events", json=event)
+    client.post(book_url, json={"tickets": 2})
+    with ThreadPoolExecutor(3) as pool:
+        results = list(
+            pool.map(lambda _: client.post(cancel_url).status_code, range(3))
+        )
+    assert sorted(results) == [200, 409, 409]
+    assert client.get("/api/events").json()[0]["seats"] == 3
+
+
+def test_stale_admin_form(client, staff):
+    client.post("/api/events", json=event)
+    client.post(book_url, json={"tickets": 1})
+    response = client.put(
+        "/api/events/1", json={**event, "name": "Edited"}, headers={"If-Match": '"3"'}
+    )
+    assert response.status_code == 409
+    assert client.get("/api/events").json()[0]["seats"] == 2
