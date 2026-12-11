@@ -40,6 +40,10 @@ class Event(BaseModel):
     seats: int = Field(strict=True, ge=0, le=1000000)
 
 
+class Tickets(BaseModel):
+    tickets: int = Field(strict=True, gt=0, le=1000000)
+
+
 class Seats(BaseModel):
     seats: int = Field(strict=True, gt=0, le=1000000)
 
@@ -222,5 +226,62 @@ def create_app(path=None, secret=None):
         with database(path, True) as db:
             db.execute("UPDATE events SET seats=seats+? WHERE id=?", (data.seats, eid))
             return public_event(event_by_id(db, eid))
+
+    with database(path) as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS bookings(
+         id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users,event_id INTEGER REFERENCES events,
+         tickets INTEGER,total_cents INTEGER,booked_at TEXT,status TEXT DEFAULT 'confirmed')""")
+
+    @app.post("/api/events/{eid}/book", status_code=201)
+    def book(eid: int, data: Tickets, account=Depends(user)):
+        with database(path, True) as db:
+            event = event_by_id(db, eid)
+            timestamp = now()
+            if event["starts_at"] <= timestamp:
+                raise HTTPException(409, "Event has already started")
+            if event["seats"] < data.tickets:
+                raise HTTPException(409, "Not enough seats available")
+            total = data.tickets * event["cents"]
+            db.execute(
+                "UPDATE events SET seats=seats-? WHERE id=?", (data.tickets, eid)
+            )
+            bid = db.execute(
+                "INSERT INTO bookings(user_id,event_id,tickets,total_cents,booked_at) VALUES(?,?,?,?,?)",
+                (account["id"], eid, data.tickets, total, timestamp),
+            ).lastrowid
+            return dict(id=bid, total=total / 100, status="confirmed")
+
+    @app.get("/api/bookings/me")
+    def bookings(account=Depends(user)):
+        with database(path) as db:
+            return [
+                dict(r)
+                for r in db.execute(
+                    """SELECT b.id,b.tickets,b.total_cents/100.0 total,b.booked_at,b.status,
+            e.name,e.venue,e.category,e.starts_at,e.code FROM bookings b JOIN events e ON e.id=b.event_id
+            WHERE b.user_id=? ORDER BY b.id DESC""",
+                    (account["id"],),
+                )
+            ]
+
+    @app.post("/api/bookings/{bid}/cancel")
+    def cancel(bid: int, account=Depends(user)):
+        with database(path, True) as db:
+            row = db.execute(
+                "SELECT b.*,e.starts_at FROM bookings b JOIN events e ON e.id=b.event_id WHERE b.id=?",
+                (bid,),
+            ).fetchone()
+            if not row:
+                raise HTTPException(404, "Booking not found")
+            if row["user_id"] != account["id"]:
+                raise HTTPException(403, "This booking belongs to another user")
+            if row["status"] != "confirmed" or row["starts_at"] <= now():
+                raise HTTPException(409, "Booking cannot be cancelled")
+            db.execute("UPDATE bookings SET status='cancelled' WHERE id=?", (bid,))
+            db.execute(
+                "UPDATE events SET seats=seats+? WHERE id=?",
+                (row["tickets"], row["event_id"]),
+            )
+            return {"status": "cancelled"}
 
     return app
