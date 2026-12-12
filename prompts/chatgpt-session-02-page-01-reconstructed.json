@@ -1,0 +1,33 @@
+{
+  "record_type": "reconstructed_qa",
+  "tool": "OpenAI Codex in ChatGPT",
+  "session_label": "Session 02",
+  "page": 1,
+  "title": "Implementation and booking integrity",
+  "exchanges": [
+    {
+      "user_prompt": "How can I verify the booking journey from the browser, including what an organizer can do?",
+      "codex_response": "The browser test covers account creation, booking, cancellation, and the organizer workflow.",
+      "commit": "https://github.com/ayush-patel1/incu_assign/commit/46325ccb82831d132e3bc3dcced4967f383c0976",
+      "file": "tests/browser.py"
+    },
+    {
+      "user_prompt": "Why does the browser fail to load the app even though the production build passes?",
+      "codex_response": "The application connects the sign-in, booking, and administration dialogs to FastAPI. The Vite proxy was narrowed to /api/ so it would leave the frontend api.ts module alone.",
+      "commit": "https://github.com/ayush-patel1/incu_assign/commit/8ef3ff1f6c0c933b7cc5e763a84ab66f481c4e9c",
+      "file": "frontend/vite.config.ts"
+    },
+    {
+      "user_prompt": "What happens if an organizer saves an old edit form after a customer has booked a ticket?",
+      "codex_response": "A regression test opens an edit with three available seats, books one ticket, then attempts to save the original count. The expected result is a conflict with two seats remaining.",
+      "commit": "https://github.com/ayush-patel1/incu_assign/commit/c113cbe0d7415d97d01c625ae64ad6dca220ac11",
+      "file": "backend/test_api.py"
+    },
+    {
+      "user_prompt": "How can we prevent that edit from putting a sold seat back on sale?",
+      "codex_response": "The edit form sends the original count in If-Match. The API checks that count inside the write transaction before updating the event.",
+      "commit": "https://github.com/ayush-patel1/incu_assign/commit/3239921a5258b09f0cb3abaeb3c7601682d173a4",
+      "file": "backend/app.py"
+    }
+  ]
+}
