@@ -19,11 +19,19 @@ class PrivateBlob:
 
     async def read(self):
         async with httpx.AsyncClient(timeout=12) as client:
-            response = await client.get(self.url, headers=self.auth)
-        if response.status_code == 404:
-            return None, None
-        response.raise_for_status()
-        return response.content, response.headers["etag"]
+            # Capture the storage version before downloading. A concurrent
+            # change after this point must invalidate our conditional write.
+            metadata = await client.get(
+                "https://vercel.com/api/blob?url=eventra.db",
+                headers={**self.auth, "x-api-version": "13"},
+            )
+            if metadata.status_code == 404:
+                return None, None
+            metadata.raise_for_status()
+            tag = metadata.json()["etag"]
+            response = await client.get(self.url, headers={**self.auth, "Accept-Encoding": "identity"})
+            response.raise_for_status()
+            return response.content, tag
 
     async def save(self, data, tag):
         headers = {
