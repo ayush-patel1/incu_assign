@@ -1,0 +1,108 @@
+{
+  "messages": [
+    {
+      "author": {
+        "role": "user",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "How can we test whether two serverless instances share account and booking data?"
+        ]
+      }
+    },
+    {
+      "author": {
+        "role": "assistant",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "A test checks that a second application instance can log in to an account registered on the first. A rejected storage write must leave no booking behind."
+        ]
+      }
+    },
+    {
+      "author": {
+        "role": "user",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "How does Eventra keep bookings after a Vercel function finishes?"
+        ]
+      }
+    },
+    {
+      "author": {
+        "role": "assistant",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "The hosted API uses a temporary SQLite file per request and saves changes to a private Blob snapshot."
+        ]
+      }
+    },
+    {
+      "author": {
+        "role": "user",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "Why did the first live booking return a conflict even though there were seats available?"
+        ]
+      }
+    },
+    {
+      "author": {
+        "role": "assistant",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "The first live booking returned HTTP 409. A regression test distinguishes the version used for storage writes from the ETag returned when downloading a file."
+        ]
+      }
+    },
+    {
+      "author": {
+        "role": "user",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "How did you fix the conflict and verify that cancellation restores inventory?"
+        ]
+      }
+    },
+    {
+      "author": {
+        "role": "assistant",
+        "name": null,
+        "metadata": {}
+      },
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "The adapter reads the storage version before downloading the database. The subsequent live check confirmed a booking, cancelled it, and verified that the seat count returned to its starting value."
+        ]
+      }
+    }
+  ]
+}
