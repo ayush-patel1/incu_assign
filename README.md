@@ -1,5 +1,7 @@
 # Eventra — Event Ticket Booking System
 
+[Open the live demo](https://eventra-nitrr.vercel.app)
+
 Eventra is a full-stack event ticket booking platform developed as part of the Incubyte TDD Kata. It enables users to discover upcoming events, search and filter listings, reserve tickets, manage bookings, and cancel reservations. Administrators can create events, update event details, and manage ticket availability.
 
 The application focuses on secure authentication, transactional consistency, business rule validation, responsive design, and automated testing.
@@ -523,6 +525,12 @@ The AI conversation history is intended to be maintained in the following direct
 The complete original conversation transcripts are currently pending export and privacy review. This remains an outstanding assessment submission requirement.
 
 ## Deployment
+
+The [Vercel demo](https://eventra-nitrr.vercel.app) serves the React app and routes API calls to FastAPI. Register a test account to explore the six sample events. No payment details are required.
+
+For this demo, the serverless function downloads a private SQLite snapshot from Vercel Blob and uses a temporary database per request. Successful writes replace the snapshot only if the original storage version still matches. If another request changed it, reload and retry. This design is intended for small datasets. The project requires a private Blob store with `BLOB_READ_WRITE_TOKEN` and a persistent `JWT_SECRET` in production.
+
+### Self-hosting
 
 The frontend can be built for production using:
 
