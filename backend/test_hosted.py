@@ -29,3 +29,24 @@ def test_shared_state_and_conflict(tmp_path, monkeypatch):
     store.conflict = True
     assert b.post("/api/events/1/book", json={"tickets": 1}).status_code == 409
     assert b.get("/api/bookings/me").json() == []
+
+
+def test_write_uses_storage_version_not_delivery_etag(monkeypatch):
+    import asyncio
+    import httpx
+    from hosted import PrivateBlob
+
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "vercel_blob_rw_test_stub")
+    def respond(request):
+        if request.method == "PUT":
+            assert request.headers["x-if-match"] == "snapshot-v1"
+            return httpx.Response(200)
+        if request.url.host == "vercel.com":
+            return httpx.Response(200, json={"etag": "snapshot-v1"})
+        return httpx.Response(200, content=b"db", headers={"etag": 'W/"delivery"'})
+
+    client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: client(transport=httpx.MockTransport(respond)))
+    store = PrivateBlob()
+    data, tag = asyncio.run(store.read())
+    assert asyncio.run(store.save(data, tag))
