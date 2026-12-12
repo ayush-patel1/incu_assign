@@ -1,0 +1,2132 @@
+{
+    "messages": [
+        {
+            "id": "c64807dd-18c5-4c5a-8306-f9b1b09d5afd",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009056.489738,
+            "update_time": 1797009056.489738,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [],
+                "source_analysis_msg_id": "c64807dd-18c5-4c5a-8306-f9b1b09d5afd"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "reasoning_status": "is_reasoning",
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "983c7b41-08ae-429e-96fb-6bf5c18c1b0d",
+                "turn_exchange_id": "b1cd45ed-49fa-44ac-940b-f2ff75a78bf0",
+                "working_turn_id": "b1cd45ed-49fa-44ac-940b-f2ff75a78bf0",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "5031ee4d-bc3e-4b97-8f2f-3503e8bcbc57",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "4ed14646-b678-59b6-8a3a-78db0e37b52c",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009062.391894,
+            "update_time": 1797009063.606592,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "I used the sample email from Incubyte’s PDF, and GitHub appears to have linked it to `@ai`. I’ll check the published commits and the exact attribution requirement before changing anything."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "is_thinking_preamble_message": true,
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "thinking_effort": "min",
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "8bb6e0d5-a93e-455e-87d3-bf604fd430aa",
+                "turn_exchange_id": "b1cd45ed-49fa-44ac-940b-f2ff75a78bf0",
+                "working_turn_id": "b1cd45ed-49fa-44ac-940b-f2ff75a78bf0",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "5031ee4d-bc3e-4b97-8f2f-3503e8bcbc57",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "commentary"
+        },
+        {
+            "id": "be03c43a-728a-4608-a2f4-c97adca2c8a8",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009063.611711,
+            "update_time": 1797009077.99029,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [
+                    {
+                        "summary": "⁨Ran⁩ ⁨⁨2⁩ commands⁩ and ⁨used⁩ ⁨GitHub⁩",
+                        "content": "",
+                        "chunks": [],
+                        "finished": true
+                    }
+                ],
+                "source_analysis_msg_id": "be03c43a-728a-4608-a2f4-c97adca2c8a8"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "is_visually_hidden_from_conversation": false,
+                "cot_version": "v5",
+                "tool_icons": [
+                    "/images/ecosystem/apps/github/icon.png"
+                ],
+                "tool_hide_expanded_content": true,
+                "dil_v2_reasoning": {
+                    "code": "DIL.render(__dil.jsx(CoTToolGroup, {}));",
+                    "appData": {
+                        "version": 1,
+                        "title": "⁨Ran⁩ ⁨⁨2⁩ commands⁩ and ⁨used⁩ ⁨GitHub⁩",
+                        "isActive": false,
+                        "icon": {
+                            "type": "image",
+                            "kind": "logo",
+                            "src": "/images/ecosystem/apps/github/icon.png"
+                        },
+                        "tool_count": 3,
+                        "items": [
+                            {
+                                "id": "exec-a7bb80f2-0450-400e-9dcb-503b6004112a:command",
+                                "type": "command_execution",
+                                "label": "Extracting PDF text and commit message",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-312ac15b-b507-44bd-a6a7-9e6e14005192:integration",
+                                "type": "connector_call",
+                                "label": "Reviewing GitHub commit changes",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.fetch_commit"
+                            },
+                            {
+                                "id": "exec-b0491ac0-43f6-4f85-b245-260809b1bcd5:command",
+                                "type": "command_execution",
+                                "label": "Inspecting repository history and remote status",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            }
+                        ],
+                        "messages": {
+                            "moreItems": "+{count} more"
+                        }
+                    }
+                },
+                "reasoning_status": "is_reasoning",
+                "open_thread_summary": true,
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "4ed14646-b678-59b6-8a3a-78db0e37b52c",
+                "turn_exchange_id": "b1cd45ed-49fa-44ac-940b-f2ff75a78bf0",
+                "working_turn_id": "b1cd45ed-49fa-44ac-940b-f2ff75a78bf0",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "5031ee4d-bc3e-4b97-8f2f-3503e8bcbc57",
+                "finish_details": {
+                    "type": "interrupted",
+                    "reason": "client_stopped"
+                },
+                "is_complete": true,
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "a1e307e7-9cad-4b90-b9d5-75d0ab04e1e9",
+            "author": {
+                "role": "user",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009169.344,
+            "update_time": 1797009337.222486,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "[**ayush-patel1**](https://github.com/ayush-patel1/incu_assign/commits?author=ayush-patel1)\nand\n[**ai**](https://github.com/ayush-patel1/incu_assign/commits?author=ai)\n&#x20;it says to use your name codex not certain real user"
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": null,
+            "weight": 1.0,
+            "metadata": {
+                "serialization_metadata": {
+                    "render_format": "markdown"
+                },
+                "system_hints": [
+                    "plugin:connector_76869538009648d5b282a4bb21c3d157"
+                ],
+                "turn_id": "2b89a8c5-1318-5579-b2d2-e20b3a8d320b",
+                "request_id": "317739cb-d046-4b0f-bfe8-077151e13dc1",
+                "message_source": null,
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "can_save": false,
+                "has_versions": true
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "e8fb9140-6540-4e35-beea-14dee18dd85b",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009171.54052,
+            "update_time": 1797009171.54052,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [],
+                "source_analysis_msg_id": "e8fb9140-6540-4e35-beea-14dee18dd85b"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "reasoning_status": "is_reasoning",
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "a1e307e7-9cad-4b90-b9d5-75d0ab04e1e9",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "3138e479-24de-53d6-9b18-cb45e86b3cda",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009175.475779,
+            "update_time": 1797009177.017699,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "You’re right. I should have credited Codex without linking an unrelated GitHub account. I’ll use `Codex <codex@openai.com>` and check whether I can correct every commit, including the first, while preserving the code and test history."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "is_thinking_preamble_message": true,
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "thinking_effort": "min",
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "b2824794-3e9c-409c-9e30-1a24eb2abf14",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "commentary"
+        },
+        {
+            "id": "984f9faf-ddae-434d-969b-bbcd1abed644",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009177.022696,
+            "update_time": 1797009229.975999,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [
+                    {
+                        "summary": "⁨Used⁩ ⁨GitHub⁩ and ⁨ran⁩ ⁨⁨4⁩ commands⁩",
+                        "content": "",
+                        "chunks": [],
+                        "finished": true
+                    }
+                ],
+                "source_analysis_msg_id": "984f9faf-ddae-434d-969b-bbcd1abed644"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "is_visually_hidden_from_conversation": false,
+                "cot_version": "v5",
+                "tool_icons": [
+                    "/images/ecosystem/apps/github/icon.png"
+                ],
+                "tool_hide_expanded_content": true,
+                "dil_v2_reasoning": {
+                    "code": "DIL.render(__dil.jsx(CoTToolGroup, {}));",
+                    "appData": {
+                        "version": 1,
+                        "title": "⁨Used⁩ ⁨GitHub⁩ and ⁨ran⁩ ⁨⁨4⁩ commands⁩",
+                        "isActive": false,
+                        "icon": {
+                            "type": "image",
+                            "kind": "logo",
+                            "src": "/images/ecosystem/apps/github/icon.png"
+                        },
+                        "tool_count": 18,
+                        "items": [
+                            {
+                                "id": "exec-b9a9d1da-9076-4df9-80c0-79ee1790606c:integration",
+                                "type": "connector_call",
+                                "label": "Reviewing Commit Changes and Metadata",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.fetch_commit"
+                            },
+                            {
+                                "id": "exec-e4e82a04-1fed-426f-b60b-00f2582af0ac:command",
+                                "type": "command_execution",
+                                "label": "Reviewing main branch commit history",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-ed058803-6668-4bb0-b4aa-c6c86253b158:command",
+                                "type": "command_execution",
+                                "label": "Checking gitignore file revision",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-eb31579f-6f26-4df9-8890-0cf6bdcbc205:integration",
+                                "type": "connector_call",
+                                "label": "Creating Git Tree with Gitignore",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_tree"
+                            },
+                            {
+                                "id": "exec-f5e67e0a-32e6-4d5b-9451-3675fae283ef:integration",
+                                "type": "connector_call",
+                                "label": "Committing Dependency and Local State Exclusions",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_commit"
+                            },
+                            {
+                                "id": "exec-2234a99d-ce29-4ef9-90fd-ef44ec371a65:command",
+                                "type": "command_execution",
+                                "label": "Listing Main Branch Commit History",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-5fda367a-9aa7-46c6-914b-80f21cef6733:integration",
+                                "type": "connector_call",
+                                "label": "Bundling Concert Motion and Category Photography",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_commit"
+                            },
+                            {
+                                "id": "exec-ff3609d3-8e15-41b2-b4f1-6cff483d487a:integration",
+                                "type": "connector_call",
+                                "label": "Updating main branch reference",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.update_ref"
+                            },
+                            {
+                                "id": "exec-dd426226-8220-4064-ab84-7380e5e3d351:command",
+                                "type": "command_execution",
+                                "label": "Comparing Main Branch And Commit Changes",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            }
+                        ],
+                        "messages": {
+                            "moreItems": "+{count} more"
+                        }
+                    }
+                },
+                "reasoning_status": "is_reasoning",
+                "open_thread_summary": true,
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "3138e479-24de-53d6-9b18-cb45e86b3cda",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "4cb74f5a-4dbb-5c1f-99d8-02e3dbdfdd59",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009229.964847,
+            "update_time": 1797009231.963268,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "I verified all 11 commits on `main`. Each now lists Ayush Patel as author and `Codex <codex@openai.com>` as co-author. The old `@ai` address is gone from that history, and the file contents are unchanged. I’ll use the corrected credit for the remaining Eventra work."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "is_thinking_preamble_message": true,
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "thinking_effort": "min",
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "c02e2ac2-1efd-5ee9-a535-5a353c539aa3",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "commentary"
+        },
+        {
+            "id": "a719fb89-4845-428d-bc2e-0c535af93a84",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009231.967685,
+            "update_time": 1797009290.401617,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [
+                    {
+                        "summary": "⁨Ran⁩ ⁨⁨2⁩ commands⁩",
+                        "content": "",
+                        "chunks": [],
+                        "finished": true
+                    }
+                ],
+                "source_analysis_msg_id": "a719fb89-4845-428d-bc2e-0c535af93a84"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "is_visually_hidden_from_conversation": false,
+                "cot_version": "v5",
+                "tool_icons": [
+                    "run-command"
+                ],
+                "tool_hide_expanded_content": true,
+                "dil_v2_reasoning": {
+                    "code": "DIL.render(__dil.jsx(CoTToolGroup, {}));",
+                    "appData": {
+                        "version": 1,
+                        "title": "⁨Ran⁩ ⁨⁨2⁩ commands⁩",
+                        "isActive": false,
+                        "icon": {
+                            "type": "native",
+                            "name": "run-command"
+                        },
+                        "tool_count": 2,
+                        "items": [
+                            {
+                                "id": "exec-760e7c4a-3c4a-4abb-b04c-0673f103d4be:command",
+                                "type": "command_execution",
+                                "label": "Resetting repository and starting frontend server",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-12c88679-011d-4ee1-8bb2-62451ed9b068:command",
+                                "type": "command_execution",
+                                "label": "Inspecting Eventra services and frontend",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            }
+                        ],
+                        "messages": {
+                            "moreItems": "+{count} more"
+                        }
+                    }
+                },
+                "reasoning_status": "is_reasoning",
+                "open_thread_summary": true,
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "4cb74f5a-4dbb-5c1f-99d8-02e3dbdfdd59",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "334f606e-0925-49d1-ad51-65d36052f6a8",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009290.388755,
+            "update_time": 1797009290.388755,
+            "content": {
+                "content_type": "reasoning_recap",
+                "content": "Worked for 1m 54s"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "reasoning_status": "reasoning_ended",
+                "reasoning_recap_type": "collapse",
+                "finished_duration_sec": 114,
+                "reasoning_start_time": 1797009171.5347693,
+                "reasoning_end_time": 1797009285.8091755,
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "a719fb89-4845-428d-bc2e-0c535af93a84",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "07ead80a-c8fc-4c75-8cce-4906c1389a25",
+            "author": {
+                "role": "user",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009290.392584,
+            "update_time": 1797009290.392584,
+            "content": {
+                "content_type": "multimodal_text",
+                "parts": [
+                    {
+                        "content_type": "image_asset_pointer",
+                        "asset_pointer": "sediment://file_00000000ee6482119672da865003febc",
+                        "size_bytes": 4896,
+                        "width": 320,
+                        "height": 180,
+                        "fovea": null,
+                        "metadata": null
+                    },
+                    "still here"
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": null,
+            "weight": 1.0,
+            "metadata": {
+                "attachments": [
+                    {
+                        "height": 180,
+                        "id": "file_00000000ee6482119672da865003febc",
+                        "library_file_id": "libfile_ef628972e5f48191afbd41c9e428044c",
+                        "mime_type": "image/webp",
+                        "name": "image(3).webp",
+                        "size": 4896,
+                        "source": "local",
+                        "width": 320
+                    }
+                ],
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "chime_version": 3,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "334f606e-0925-49d1-ad51-65d36052f6a8",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "7e7fb369-af17-5ab6-95ad-020b69a54ba7",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009290.395786,
+            "update_time": 1797009291.667429,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "Your screenshot shows Andrey Sitnik is still in the sidebar. I’ll check the live branch list and GitHub’s guidance on contributor updates before making any more changes."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "is_thinking_preamble_message": true,
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "thinking_effort": "min",
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "07ead80a-c8fc-4c75-8cce-4906c1389a25",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "commentary"
+        },
+        {
+            "id": "2a412d52-ace5-45b3-a80b-34eed1e2b2dd",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009291.671682,
+            "update_time": 1797009330.862749,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [
+                    {
+                        "summary": "Searched the web, ⁨used⁩ ⁨GitHub⁩, and ⁨ran⁩ ⁨⁨2⁩ commands⁩",
+                        "content": "",
+                        "chunks": [],
+                        "finished": true
+                    }
+                ],
+                "source_analysis_msg_id": "2a412d52-ace5-45b3-a80b-34eed1e2b2dd"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "is_visually_hidden_from_conversation": false,
+                "cot_version": "v5",
+                "tool_icons": [
+                    "/images/ecosystem/apps/github/icon.png"
+                ],
+                "tool_hide_expanded_content": true,
+                "dil_v2_reasoning": {
+                    "code": "DIL.render(__dil.jsx(CoTToolGroup, {}));",
+                    "appData": {
+                        "version": 1,
+                        "title": "Searched the web, ⁨used⁩ ⁨GitHub⁩, and ⁨ran⁩ ⁨⁨2⁩ commands⁩",
+                        "isActive": false,
+                        "icon": {
+                            "type": "image",
+                            "kind": "logo",
+                            "src": "/images/ecosystem/apps/github/icon.png"
+                        },
+                        "tool_count": 4,
+                        "items": [
+                            {
+                                "id": "exec-5d0961df-aada-4389-901b-1de9bf40a2e9:web-search",
+                                "type": "web_search",
+                                "label": "Searching GitHub contributor data documentation",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "globe"
+                                },
+                                "queries": [
+                                    "site:docs.github.com list repository contributors cached hours contributor data github"
+                                ],
+                                "resources": [
+                                    {
+                                        "type": "web_search_source",
+                                        "url": "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos",
+                                        "title": "REST API endpoints for repositories - GitHub Enterprise Cloud Docs",
+                                        "attribution": "docs.github.com",
+                                        "siteDomain": "github.com"
+                                    }
+                                ],
+                                "url": null,
+                                "pattern": null,
+                                "moreQueriesLabel": null,
+                                "moreResourcesLabel": null,
+                                "showLessLabel": "Show less"
+                            },
+                            {
+                                "id": "exec-09266a24-1720-4fdc-8f75-3c55583b98df:integration",
+                                "type": "connector_call",
+                                "label": "Searching Repository Branches",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.search_branches"
+                            },
+                            {
+                                "id": "exec-f3a79839-d7ef-4130-ac1d-c97b70a7e32d:command",
+                                "type": "command_execution",
+                                "label": "Inspecting Repository Contributors and Remotes",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-ff655ee0-28ee-4ca9-9bef-7f78f176b401:command",
+                                "type": "command_execution",
+                                "label": "Inspecting GitHub contributors and repository details",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            }
+                        ],
+                        "messages": {
+                            "moreItems": "+{count} more"
+                        },
+                        "webSearchVariant": "standard"
+                    }
+                },
+                "reasoning_status": "is_reasoning",
+                "open_thread_summary": true,
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "7e7fb369-af17-5ab6-95ad-020b69a54ba7",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "929e59b5-6736-4203-8ab4-ed2cf2779307",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009330.851701,
+            "update_time": 1797009330.851701,
+            "content": {
+                "content_type": "reasoning_recap",
+                "content": "Worked for 45s"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "reasoning_status": "reasoning_ended",
+                "reasoning_recap_type": "collapse",
+                "finished_duration_sec": 45,
+                "reasoning_start_time": 1797009285.8091755,
+                "reasoning_end_time": 1797009330.8499753,
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "4e95c3a0-6064-5e86-b214-d9642fd92d72",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "8209f51f-fa0e-5466-aed3-3555fbb4a627",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {
+                    "real_author": "tool:web"
+                }
+            },
+            "create_time": 1797009330.855131,
+            "update_time": 1797009337.222709,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "I rechecked [your repository](https://github.com/ayush-patel1/incu_assign).\n\n- ✅ All 11 commits have been corrected.\n- ✅ Andrey Sitnik’s email has been removed from the commit history.\n- ✅ GitHub’s contributors API currently returns only `ayush-patel1`.\n- ✅ Codex attribution is preserved as required by Incubyte.\n\nThe sidebar is likely showing cached data. GitHub confirms contributor information can be several hours old. genui{\"citation\":{\"ref\":\"turn392411059search0\"}}\n\n**Give it a few hours to refresh.** No further history rewrite is needed."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": true,
+            "weight": 1.0,
+            "metadata": {
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "thinking_effort": "min",
+                "content_references": [
+                    {
+                        "matched_text": "genui{\"citation\":{\"ref\":\"turn392411059search0\"}}",
+                        "prefix": "genui",
+                        "start_idx": 424,
+                        "end_idx": 475,
+                        "safe_urls": [
+                            "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos",
+                            "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos?utm_source=chatgpt.com"
+                        ],
+                        "refs": [],
+                        "alt": "([docs.github.com](https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos?utm_source=chatgpt.com))",
+                        "prompt_text": null,
+                        "type": "grouped_webpages",
+                        "items": [
+                            {
+                                "title": "REST API endpoints for repositories",
+                                "url": "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos?utm_source=chatgpt.com",
+                                "attribution": "GitHub Enterprise Cloud Docs",
+                                "pub_date": null,
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "source_name": "GitHub Docs",
+                                "attribution_segments": null,
+                                "supporting_websites": null,
+                                "refs": [
+                                    {
+                                        "turn_index": 392411059,
+                                        "ref_type": "search",
+                                        "ref_index": 0
+                                    }
+                                ],
+                                "hue": null,
+                                "attributions": null
+                            }
+                        ],
+                        "fallback_items": null,
+                        "status": "done",
+                        "error": null,
+                        "style": null
+                    },
+                    {
+                        "matched_text": " ",
+                        "start_idx": 550,
+                        "end_idx": 550,
+                        "alt": "",
+                        "type": "sources_footnote",
+                        "sources": [
+                            {
+                                "title": "REST API endpoints for repositories",
+                                "url": "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos?utm_source=chatgpt.com",
+                                "attribution": "GitHub Enterprise Cloud Docs"
+                            }
+                        ],
+                        "has_images": false
+                    }
+                ],
+                "search_result_groups": [
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos",
+                                "title": "REST API endpoints for repositories - GitHub Enterprise Cloud Docs",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 0
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/en/enterprise-server%403.23/rest/repos/repos",
+                                "title": "REST API endpoints for repositories - GitHub Enterprise Server 3.23 Docs",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 1
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos?utm_source=chatgpt.com",
+                                "title": "REST API endpoints for repositories - GitHub Enterprise Cloud Docs",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 2
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos",
+                                "title": "REST API endpoints for repositories - GitHub Enterprise Server 3.19 Docs",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 3
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/en/enterprise-server%403.20/rest/repos/repos?apiVersion=2022-11-28",
+                                "title": "REST API endpoints for repositories - GitHub Enterprise Server 3.20 Docs",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 4
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos?apiVersion=2022-11-28",
+                                "title": "REST API endpoints for repositories - GitHub Enterprise Server 3.19 Docs",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 5
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors?ref=arabroot.io",
+                                "title": "Viewing a project's contributors - GitHub Docs",
+                                "snippet": "Optionally, to view contributors during a specific time period, to the right of \"Contributors,\" click Period: All. ...   * The email address you used to author the commits isn't connected to your GitHub account. ... To list all commit contributors in a repository, see REST API endpoints for repositories.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 6
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/ja/rest/repos/repos?apiVersion=2026-03-10",
+                                "title": "リポジトリの REST API エンドポイント - GitHubドキュメント",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 7
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "search_result_group",
+                        "domain": "docs.github.com",
+                        "entries": [
+                            {
+                                "type": "search_result",
+                                "url": "https://docs.github.com/de/rest/repos/repos?apiVersion=2022-11-28",
+                                "title": "REST-API-Endpunkte für Repositorys - GitHub Dokumente",
+                                "snippet": "## List repository contributors ... This endpoint may return information that is a few hours old because the GitHub REST API caches contributor data to improve performance.",
+                                "ref_id": {
+                                    "turn_index": 392411059,
+                                    "ref_type": "search",
+                                    "ref_index": 8
+                                },
+                                "pub_date": null,
+                                "attribution": "docs.github.com",
+                                "source_name": "GitHub Docs"
+                            }
+                        ]
+                    }
+                ],
+                "safe_urls": [
+                    "https://docs.github.com/de/rest/repos/repos?apiVersion=2022-11-28",
+                    "https://docs.github.com/de/rest/repos/repos?apiVersion=2022-11-28&utm_source=chatgpt.com",
+                    "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos",
+                    "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos?utm_source=chatgpt.com",
+                    "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos",
+                    "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos?apiVersion=2022-11-28",
+                    "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos?apiVersion=2022-11-28&utm_source=chatgpt.com",
+                    "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos?utm_source=chatgpt.com",
+                    "https://docs.github.com/en/enterprise-server%403.20/rest/repos/repos?apiVersion=2022-11-28",
+                    "https://docs.github.com/en/enterprise-server%403.20/rest/repos/repos?apiVersion=2022-11-28&utm_source=chatgpt.com",
+                    "https://docs.github.com/en/enterprise-server%403.23/rest/repos/repos",
+                    "https://docs.github.com/en/enterprise-server%403.23/rest/repos/repos?utm_source=chatgpt.com",
+                    "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors?ref=arabroot.io",
+                    "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors?ref=arabroot.io&utm_source=chatgpt.com",
+                    "https://docs.github.com/ja/rest/repos/repos?apiVersion=2026-03-10",
+                    "https://docs.github.com/ja/rest/repos/repos?apiVersion=2026-03-10&utm_source=chatgpt.com"
+                ],
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "929e59b5-6736-4203-8ab4-ed2cf2779307",
+                "turn_exchange_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "working_turn_id": "f7d9832b-c7e7-4300-b3f4-adf0982e0666",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "60ec762c-7132-4134-ae19-1549eb31fbdb",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "final"
+        },
+        {
+            "id": "676312e6-0c22-49ea-88f7-e1666810e68d",
+            "author": {
+                "role": "user",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009387.661,
+            "update_time": 1797009822.756798,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "Process & Technical Guidelines\n1. Test-Driven Development (TDD)\nWrite tests before implementing functionality. We expect to see a clear \"Red-Green-Refactor\" pattern in\nyour commit history, especially for the backend logic. Aim for high test coverage with meaningful test\ncases.\n2. Clean Coding Practices\nWrite clean, readable, and maintainable code. Follow SOLID principles and other best practices in\nsoftware design. Your code should be well-documented with meaningful comments and clear naming\nconventions.\n\n3. Git & Version Control\nUse Git for version control. Commit your changes frequently with clear, descriptive messages that\nnarrate your development journey.\n4. AI Usage Policy (Important)\nWe believe AI is a critical tool in the modern software development lifecycle. You are encouraged and\nexpected to use AI tools. However, you must be transparent about it.\n• AI Co-authorship: For every commit where you used an AI tool (for generating boilerplate, writing\ntests, debugging, etc.), you must add the AI as a co-author.\n\nHow to add a co-author: At the end of your commit message, add two empty lines, followed by the co-\nauthor trailer.\n\ngit commit -m \"feat: Implement user registration endpoint\nUsed an AI assistant to generate the initial boilerplate for the\ncontroller and service, then manually added validation logic.\n\nCo-authored-by: AI Tool Name <AI@users.noreply.github.com>\"\n• README Documentation: Your README.md file must include a detailed section titled \"My AI\nUsage\". In this section, you must describe:\n• Which AI tools you used (e.g., GitHub Copilot, ChatGPT, Gemini, etc.).\n• How you used them (e.g., \"I used Gemini to brainstorm API endpoint structures,\" or \"I asked\nCopilot to generate unit tests for my service layer\").\n• Your reflection on how AI impacted your workflow.\n• Interview Discussion: Be prepared to discuss your AI usage in detail during the interview. We are\ninterested in how you leverage these tools effectively and responsibly.\n\nDeliverables\n• A public Git repository link or Git bundle link (refer to \"How to submit your assessment\")\n• A comprehensive README.md file that includes:\n• A clear explanation of the project.\n• Detailed instructions on how to set up and run the project locally (both backend and frontend).\n• Screenshots of your final application in action.\n• The mandatory \"My AI Usage\" section.\n• A test report showing the results of your test suite.\n• Put your AI chat history in a prompts/ folder at the root of your repository, exactly as your tool\nexports or saves it (for example .md, .json, .jsonl or .txt files), or as public share links. Include every\nsession you used on this assessment. Do not summarise, edit or convert it; summarised or edited\nhistory may lead to immediate rejection. You may redact credentials, personal information and local\n\nfile paths. If a tool cannot export or store its history, paste a complete copy of each conversation\ninto a file in prompts/ and name the tool.\n• (Optional, Brownie Points) A link to the deployed, live application on a platform like Vercel, Netlify,\nHeroku, or AWS.\nFresh submission: Start a new repository for this kata. Its first commit must be dated after you received\nthis assessment. Repositories reused or adapted from an earlier Incubyte assessment, for example the\nSweet Shop or Car Dealership katas, will be rejected.\nNote: Plagiarism is strictly forbidden. While we encourage AI assistance, submitting code copied from\nother repositories or developers will result in immediate rejection. We want to see your work,\naugmented by modern tools.\n\nHow to submit your assessment\nYou can submit your work in one of two ways.\nOption 1: GitHub link\nShare the link to your public GitHub repository.\nOption 2: Git bundle (if you'd rather not make your repository public)\nA bundle is a single file containing your whole repository, so nobody else can see or copy your code.\n1. Commit all your work. Anything not committed will not be included.\n2. From the root of your project, run:\ngit bundle create <your-full-name>.bundle --all\n3. Check the file before uploading:\ngit bundle verify <your-full-name>.bundle\nIt should say the bundle is okay.\n4. Upload the .bundle file at: [upload link]now conitnue implementation as per instructions"
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": null,
+            "weight": 1.0,
+            "metadata": {
+                "turn_id": "57ee5bc3-bb15-54bb-86f2-56119205fd54",
+                "request_id": "ce9330f5-064f-466f-95f0-c4a001c66354",
+                "message_source": null,
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "d7aa9d22-ce67-4d44-9e1d-8460964ec36e",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009390.08354,
+            "update_time": 1797009390.08354,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [],
+                "source_analysis_msg_id": "d7aa9d22-ce67-4d44-9e1d-8460964ec36e"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "reasoning_status": "is_reasoning",
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "f93048ad-0310-4f66-8ef9-d1f74e379179",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "8e1f52ea-6cbd-5ba5-aa19-8a2c69257ae3",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009393.338103,
+            "update_time": 1797009394.682275,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "I’ll finish the React app, run the booking and admin flows, and publish the screenshots, test report, and README. I’ll also check what’s available for the required unedited chat history."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "is_thinking_preamble_message": true,
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "thinking_effort": "min",
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "524dd933-7957-465e-820d-5aaabce119de",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "commentary"
+        },
+        {
+            "id": "d2e82a15-bade-4d6d-be8f-e4aaba7fb75b",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009394.687674,
+            "update_time": 1797009401.722439,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [
+                    {
+                        "summary": "Inspecting Browser Tests and Backend Methods",
+                        "content": "",
+                        "chunks": [],
+                        "finished": true
+                    }
+                ],
+                "source_analysis_msg_id": "d2e82a15-bade-4d6d-be8f-e4aaba7fb75b"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "is_visually_hidden_from_conversation": false,
+                "cot_version": "v5",
+                "tool_icons": [
+                    "run-command"
+                ],
+                "tool_hide_expanded_content": true,
+                "dil_v2_reasoning": {
+                    "code": "DIL.render(__dil.jsx(CoTToolGroup, {}));",
+                    "appData": {
+                        "version": 1,
+                        "title": "⁨Ran⁩ ⁨1 command⁩",
+                        "isActive": false,
+                        "icon": {
+                            "type": "native",
+                            "name": "run-command"
+                        },
+                        "tool_count": 1,
+                        "items": [
+                            {
+                                "id": "exec-fd829d58-91ef-41ec-b642-26aff500b1a5:command",
+                                "type": "command_execution",
+                                "label": "Inspecting Browser Tests and Backend Methods",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            }
+                        ],
+                        "messages": {
+                            "moreItems": "+{count} more"
+                        }
+                    }
+                },
+                "reasoning_status": "is_reasoning",
+                "open_thread_summary": true,
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "8e1f52ea-6cbd-5ba5-aa19-8a2c69257ae3",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "c06cdddd-f751-503d-b1b2-3b7c65daaa4b",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009401.853306,
+            "update_time": 1797009402.051053,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "Incubyte requires a complete, unedited transcript. I can’t export this chat directly. Can you provide a public share link or original export for this and any other assessment sessions you want included in the public prompts/ folder? Please review them for personal information first."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "codex_request_user_input_async": {
+                    "item_id": "call_7f363db2cf134cbca4a5f3cf25710ac1",
+                    "questions": [
+                        {
+                            "title": "Incubyte requires a complete, unedited transcript. I can’t export this chat directly. Can you provide a public share link or original export for this and any other assessment sessions you want included in the public prompts/ folder? Please review them for personal information first."
+                        }
+                    ]
+                },
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "is_thinking_preamble_message": true,
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "thinking_effort": "min",
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "d2e82a15-bade-4d6d-be8f-e4aaba7fb75b",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "commentary"
+        },
+        {
+            "id": "4d02e431-0310-42d5-9d89-af19f59478e0",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009402.123659,
+            "update_time": 1797009488.675412,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [
+                    {
+                        "summary": "⁨Ran⁩ ⁨⁨18⁩ commands⁩ and ⁨used⁩ ⁨GitHub and Library⁩",
+                        "content": "",
+                        "chunks": [],
+                        "finished": true
+                    }
+                ],
+                "source_analysis_msg_id": "4d02e431-0310-42d5-9d89-af19f59478e0"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "is_visually_hidden_from_conversation": false,
+                "cot_version": "v5",
+                "tool_icons": [
+                    "/images/ecosystem/apps/github/icon.png"
+                ],
+                "tool_hide_expanded_content": true,
+                "dil_v2_reasoning": {
+                    "code": "DIL.render(__dil.jsx(CoTToolGroup, {}));",
+                    "appData": {
+                        "version": 1,
+                        "title": "⁨Ran⁩ ⁨⁨18⁩ commands⁩ and ⁨used⁩ ⁨GitHub and Library⁩",
+                        "isActive": false,
+                        "icon": {
+                            "type": "image",
+                            "kind": "logo",
+                            "src": "/images/ecosystem/apps/github/icon.png"
+                        },
+                        "tool_count": 36,
+                        "items": [
+                            {
+                                "id": "exec-d727a338-9308-4a9a-8fd6-a245d6d5946b:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-8fce1a97-716b-4fc0-bd63-d84819dd210f:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-0311fed9-f728-4574-abd8-e286a27bcb65:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-1d2751fc-e13d-47aa-b012-0fafb704873b:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-b4e98714-e91a-4e2a-ae98-8a905aa1dae8:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-56fd37af-cfbd-4546-b03f-65db1d9fd359:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_blob"
+                            },
+                            {
+                                "id": "exec-e683b88a-c438-4540-a45c-8b07725404e6:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_tree"
+                            },
+                            {
+                                "id": "exec-1beb5073-c42f-4d49-9fe8-4d50424f683f:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-a1f6ca9f-bea1-4520-813d-bbc9717a9178:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_commit"
+                            },
+                            {
+                                "id": "exec-5d95bdbd-1c7f-4c89-a3fe-d5206650f58e:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.update_ref"
+                            },
+                            {
+                                "id": "exec-ba28f695-1915-4701-9698-ef0aaec6d193:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-787fd61d-36e2-49bb-9354-f5cd7ae06e87:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-7b67cc2f-2b6b-4316-9f98-24873a3e5b9b:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-3ac9e3e4-e378-4530-a4b9-db472c9b9c78:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-48cc0e86-b8a7-4822-bcb9-208e02b26177:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-bb586473-42af-4cd2-ac2f-634abad71e5d:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-ce288371-c353-40ac-9ece-0bdfd5f2525b:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-6cbf5093-082a-475a-9e65-8feb3d5336b6:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-f0df1d7b-3f85-460d-b0f2-a2f9bbc1caf1:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-fd9f595d-6d6f-493a-8c35-79d399a1ce1b:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-51b86131-d311-49bd-8ff2-8f7fe1a21744:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_blob"
+                            },
+                            {
+                                "id": "exec-8547bba5-db22-4955-a9f0-810799e7a757:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_tree"
+                            },
+                            {
+                                "id": "exec-e198c2fb-724e-405e-8dcd-fb820c1870b4:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-cc30ab27-b005-4a3f-842c-96e74615102f:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.create_commit"
+                            },
+                            {
+                                "id": "exec-fdd42650-b799-48e9-973d-7e06180137c6:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨GitHub⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "image",
+                                    "kind": "logo",
+                                    "src": "/images/ecosystem/apps/github/icon.png"
+                                },
+                                "connectorId": "connector_76869538009648d5b282a4bb21c3d157",
+                                "toolName": "github.update_ref"
+                            },
+                            {
+                                "id": "exec-b0b2e487-5c9f-43c6-a39e-09cc67189709:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            },
+                            {
+                                "id": "exec-bf58f383-d5a5-4b64-b4e1-3592ce1a73d1:integration",
+                                "type": "connector_call",
+                                "label": "Used ⁨Library⁩ integration",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "library"
+                                },
+                                "connectorId": "connector_openai_library",
+                                "toolName": "library.search"
+                            }
+                        ],
+                        "messages": {
+                            "moreItems": "+{count} more"
+                        }
+                    }
+                },
+                "reasoning_status": "is_reasoning",
+                "open_thread_summary": true,
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "c06cdddd-f751-503d-b1b2-3b7c65daaa4b",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "fe387895-5103-4a4b-9c56-7c72f7d10ceb",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009471.708069,
+            "update_time": 1797009471.708069,
+            "content": {
+                "content_type": "reasoning_recap",
+                "content": "Worked for 1m 16s"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "reasoning_status": "reasoning_ended",
+                "reasoning_recap_type": "collapse",
+                "finished_duration_sec": 76,
+                "reasoning_start_time": 1797009390.0709622,
+                "reasoning_end_time": 1797009466.2283905,
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "28fae42b-02eb-5cb3-8803-e545b989e6fc",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "6c5ee7a9-7803-4ce6-aaf5-a57380b4c554",
+            "author": {
+                "role": "user",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009471.712135,
+            "update_time": 1797009471.712135,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "<send_user_message_question_reply>\n[{\"questionItemId\":\"[\\\"request_user_input_async\\\",\\\"call_7f363db2cf134cbca4a5f3cf25710ac1\\\",0]\",\"question\":\"Incubyte requires a complete, unedited transcript. I can’t export this chat directly. Can you provide a public share link or original export for this and any other assessment sessions you want included in the public prompts/ folder? Please review them for personal information first.\",\"answer\":\"I cannot directly export the chat or provide a public share link. Please check whether you have access to the complete original conversation history or session logs for this assessment. If available, export them verbatim into prompts/transcript.md, preserving all user prompts, AI responses, and their chronological order. Do not summarize, reconstruct, fabricate, or omit any exchanges. Flag any sensitive personal information before publishing. If the original transcript is inaccessible, let me know so I can manually provide it. Ensure compliance with Incubyte’s AI usage and transparency requirements.\"}]\n</send_user_message_question_reply>"
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": null,
+            "weight": 1.0,
+            "metadata": {
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "chime_version": 3,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "fe387895-5103-4a4b-9c56-7c72f7d10ceb",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "856480e7-70f6-58c7-863a-3784f7e9864f",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009488.638678,
+            "update_time": 1797009490.315117,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "I couldn’t find an original transcript or session log in the workspace or saved files. I’ll leave `prompts/transcript.md` absent until you provide the complete copy. Before publishing, review the pasted email, your name and GitHub handle, and the screenshot showing another person’s identity."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "is_thinking_preamble_message": true,
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "thinking_effort": "min",
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "25c0dd12-a561-5870-a87a-03eeceaf02ba",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": true
+            },
+            "recipient": "all",
+            "channel": "commentary"
+        },
+        {
+            "id": "5c822eb7-449c-4187-a063-d342e979e015",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009490.320504,
+            "update_time": 1797009555.392063,
+            "content": {
+                "content_type": "thoughts",
+                "thoughts": [
+                    {
+                        "summary": "Ran command",
+                        "content": "",
+                        "chunks": [],
+                        "finished": true
+                    }
+                ],
+                "source_analysis_msg_id": "5c822eb7-449c-4187-a063-d342e979e015"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "is_visually_hidden_from_conversation": false,
+                "cot_version": "v5",
+                "tool_icons": [
+                    "run-command"
+                ],
+                "tool_hide_expanded_content": true,
+                "dil_v2_reasoning": {
+                    "code": "DIL.render(__dil.jsx(CoTToolGroup, {}));",
+                    "appData": {
+                        "version": 1,
+                        "title": "⁨Ran⁩ ⁨1 command⁩",
+                        "isActive": false,
+                        "icon": {
+                            "type": "native",
+                            "name": "run-command"
+                        },
+                        "tool_count": 1,
+                        "items": [
+                            {
+                                "id": "exec-33d963c1-668b-4dea-8b92-767a83541383:command",
+                                "type": "command_execution",
+                                "label": "Ran command",
+                                "isActive": false,
+                                "icon": {
+                                    "type": "native",
+                                    "name": "run-command"
+                                }
+                            }
+                        ],
+                        "messages": {
+                            "moreItems": "+{count} more"
+                        }
+                    }
+                },
+                "reasoning_status": "is_reasoning",
+                "open_thread_summary": true,
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "856480e7-70f6-58c7-863a-3784f7e9864f",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "35d441fd-0628-4610-9271-36ad7c798881",
+            "author": {
+                "role": "assistant",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009543.215092,
+            "update_time": 1797009543.215092,
+            "content": {
+                "content_type": "reasoning_recap",
+                "content": "Worked for 1m 10s"
+            },
+            "status": "finished_successfully",
+            "end_turn": false,
+            "weight": 1.0,
+            "metadata": {
+                "reasoning_status": "reasoning_ended",
+                "reasoning_recap_type": "collapse",
+                "finished_duration_sec": 70,
+                "reasoning_start_time": 1797009466.2283905,
+                "reasoning_end_time": 1797009537.1282456,
+                "open_thread_summary": true,
+                "cot_version": "v5",
+                "chime_version": 3,
+                "thinking_effort": "min",
+                "hide_inline_actions": true,
+                "disable_turn_actions": true,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "5c822eb7-449c-4187-a063-d342e979e015",
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "model_switcher_deny": [],
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        },
+        {
+            "id": "bd99b6b4-63fb-43f1-b410-12a9c22352e0",
+            "author": {
+                "role": "user",
+                "name": null,
+                "metadata": {}
+            },
+            "create_time": 1797009543.218298,
+            "update_time": 1797009543.218298,
+            "content": {
+                "content_type": "text",
+                "parts": [
+                    "Please check whether you can access the current session’s complete conversation history directly, including my initial assessment prompt and all subsequent interactions. If accessible, save it verbatim in `prompts/transcript.md`, preserving chronological order and speaker labels. Do not fabricate or reconstruct missing messages. Keep the file unpublished until I review it for personal information. If inaccessible, continue with the remaining assessment requirements and leave the transcript pending."
+                ]
+            },
+            "status": "finished_successfully",
+            "end_turn": null,
+            "weight": 1.0,
+            "metadata": {
+                "serialization_metadata": {
+                    "render_format": "markdown"
+                },
+                "turn_exchange_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "chime_version": 3,
+                "model_slug": "gpt-6.2-astra-wm",
+                "parent_id": "35d441fd-0628-4610-9271-36ad7c798881",
+                "working_turn_id": "f089ef17-bc65-42a7-87c0-6a35e021d78d",
+                "poll_freshness_max_mins": 240,
+                "poll_interval_ms": 10000,
+                "poll_on_websocket_inactivity_ms": 30000,
+                "poll_suppress_reconnect_banner": true,
+                "turn_id": "3af23d71-c576-4d91-99d5-2f7764fedfcb",
+                "can_save": false
+            },
+            "recipient": "all",
+            "channel": null
+        }
+    ],
+    "safe_urls": [
+        "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors?ref=arabroot.io",
+        "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos?utm_source=chatgpt.com",
+        "https://docs.github.com/en/enterprise-cloud%40latest/rest/repos/repos",
+        "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos?utm_source=chatgpt.com",
+        "https://github.com/ayush-patel1/incu_assign/commits?author=ayush-patel1",
+        "https://docs.github.com/en/enterprise-server%403.23/rest/repos/repos",
+        "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos",
+        "https://docs.github.com/ja/rest/repos/repos?apiVersion=2026-03-10",
+        "https://docs.github.com/en/enterprise-server%403.20/rest/repos/repos?apiVersion=2022-11-28&utm_source=chatgpt.com",
+        "https://docs.github.com/de/rest/repos/repos?apiVersion=2022-11-28",
+        "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos?apiVersion=2022-11-28",
+        "https://docs.github.com/de/rest/repos/repos?apiVersion=2022-11-28&utm_source=chatgpt.com",
+        "https://docs.github.com/en/enterprise-server%403.20/rest/repos/repos?apiVersion=2022-11-28",
+        "https://docs.github.com/en/enterprise-server%403.23/rest/repos/repos?utm_source=chatgpt.com",
+        "https://docs.github.com/en/enterprise-server%403.19/rest/repos/repos?apiVersion=2022-11-28&utm_source=chatgpt.com",
+        "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors?ref=arabroot.io&utm_source=chatgpt.com",
+        "https://github.com/ayush-patel1/incu_assign/commits?author=ai",
+        "https://docs.github.com/ja/rest/repos/repos?apiVersion=2026-03-10&utm_source=chatgpt.com"
+    ],
+    "blocked_urls": [],
+    "page_info": {
+        "start_cursor": "c64807dd-18c5-4c5a-8306-f9b1b09d5afd",
+        "end_cursor": "bd99b6b4-63fb-43f1-b410-12a9c22352e0",
+        "has_previous_page": true,
+        "has_next_page": true
+    }
+}

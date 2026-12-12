@@ -506,23 +506,17 @@ AI assisted with the following aspects of the project:
 
 ### Reflection on AI-Assisted Development
 
-AI-assisted development accelerated implementation and made it easier to explore architectural decisions, identify edge cases, and validate application behavior.
+I asked Codex to adapt a video-led landing page design for Eventra and supplied the assessment’s booking rules and testing requirements. Codex generated the implementation and tests, ran the checks, and helped deploy the app to Vercel.
 
-One particularly valuable application of AI was generating tests for concurrent booking requests and inventory consistency. These scenarios helped identify potential issues that might not be apparent during ordinary application usage.
+The most useful tests made the business rules measurable. When six requests competed for three seats, exactly three bookings could succeed. When three cancellation requests targeted one booking, the seats had to be restored exactly once.
 
-Automated testing was essential for evaluating generated implementations against the assessment's business requirements. Passing builds alone were not considered sufficient evidence of correctness; backend tests and browser-based tests were used to validate different aspects of the application.
+One failure showed why these checks matter. An organizer could open an edit form, leave it open while a customer booked a seat, then accidentally restore the old seat count by saving the form. The [regression test](https://github.com/ayush-patel1/incu_assign/commit/c113cbe) reproduced the problem. The [fix](https://github.com/ayush-patel1/incu_assign/commit/3239921) checks the original count inside the write transaction and rejects a stale update.
 
-This experience reinforced the importance of treating AI-generated code as an implementation that requires verification rather than assuming correctness. Clear requirements, meaningful test cases, and iterative improvements are important for producing reliable and maintainable software.
-
-AI-assisted development contributions are attributed through Git co-authorship trailers in accordance with the assessment guidelines.
+The lesson I would carry into another project is to describe what must remain true after competing actions, then verify that outcome against the stored data.
 
 ### AI Conversation History
 
-The AI conversation history is intended to be maintained in the following directory:
-
-[prompts/](prompts/)
-
-The complete original conversation transcripts are currently pending export and privacy review. This remains an outstanding assessment submission requirement.
+The [session index](prompts/README.md) links to two original JSON pages. The archive is incomplete. Additional pages and any other assessment sessions are still required.
 
 ## Deployment
 
